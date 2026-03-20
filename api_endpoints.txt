@@ -1,0 +1,4 @@
+src/server/index.js:app.get('/api/health', (req, res) => {
+src/server/index.js:app.post('/api/gemini/vision', async (req, res) => {
+src/server/index.js:app.get('/api/agent/chat', async (req, res) => {
+src/server/index.js:app.get('*', (req, res) => {
