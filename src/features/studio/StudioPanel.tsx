@@ -3,10 +3,20 @@ import CameraMonitor, { type CameraMonitorRef } from './CameraMonitor';
 import AudioVisualizer from './AudioVisualizer';
 import { Settings, Image as ImageIcon, Video, Loader2 } from 'lucide-react';
 
+const StudioErrorFallback: React.FC<{ message: string; icon: React.ReactNode }> = ({ message, icon }) => (
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-sm rounded-xl border border-red-500/20 z-20">
+        <div className="p-4 bg-red-500/10 rounded-full mb-3 border border-red-500/30 group-hover:scale-110 transition-transform">
+            {icon}
+        </div>
+        <span className="font-mono text-[10px] text-red-400 uppercase tracking-widest">{message}</span>
+    </div>
+);
+
 const StudioPanel: React.FC = () => {
     const cameraRef = useRef<CameraMonitorRef>(null);
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [lastAnalysis, setLastAnalysis] = useState<string | null>(null);
+    const [hasCameraError, setHasCameraError] = useState(false);
 
     const handleCapture = async () => {
         const frame = cameraRef.current?.getFrame();
@@ -22,9 +32,12 @@ const StudioPanel: React.FC = () => {
                 setLastAnalysis(data.analysis);
             } catch (e) {
                 console.error("Vision Error", e);
+                setHasCameraError(true);
             } finally {
                 setIsAnalyzing(false);
             }
+        } else {
+            setHasCameraError(true);
         }
     };
 
@@ -39,8 +52,17 @@ const StudioPanel: React.FC = () => {
             </div>
 
             {/* Main Video Area */}
-            <div className="flex-grow min-h-0 relative">
+            <div className="flex-grow min-h-0 relative group">
                 <CameraMonitor ref={cameraRef} />
+                
+                {hasCameraError && (
+                    <div onClick={() => setHasCameraError(false)} className="cursor-pointer">
+                        <StudioErrorFallback 
+                            message="Signal Acquisition Failed // [RETRY]" 
+                            icon={<Video className="text-red-500" size={32} />} 
+                        />
+                    </div>
+                )}
                 
                 {/* Floating Tools on Video */}
                 <div className="absolute right-4 top-16 flex flex-col gap-2">
