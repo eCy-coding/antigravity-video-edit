@@ -1,0 +1,24 @@
+{
+  "hosting": {
+    "google_cloud": "vercel",
+    "aws": "render",
+    "azure": "netlify"
+  },
+  "database": {
+    "cloud_sql": "supabase",
+    "rds": "neon",
+    "mongodb_atlas": "mongodb_free_tier"
+  },
+  "ci_cd": {
+    "github_actions_locked": "local_ci_guardian",
+    "circle_ci": "gitlab_free"
+  },
+  "search": {
+    "brave_search_paid": "tavily_free",
+    "google_search_api": "serpapi_free"
+  },
+  "ai_models": {
+    "openai_paid": "gemini_free_tier",
+    "huggingface_paid": "hf_inference_api_free"
+  }
+}
