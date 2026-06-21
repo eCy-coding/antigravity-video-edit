@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Stars, Text, Float } from '@react-three/drei';
-import { motion as motion3d } from 'framer-motion-3d';
+// import { motion as motion3d } from 'framer-motion-3d';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Compass, BookOpen } from 'lucide-react';
 
@@ -26,7 +26,7 @@ const DocNode: React.FC<DocNodeProps> = ({ position, title, color, onClick }) =>
 
   return (
     <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
-      <motion3d.group position={position} onClick={onClick} onPointerOver={() => setHover(true)} onPointerOut={() => setHover(false)}>
+      <group position={position} onClick={onClick} onPointerOver={() => setHover(true)} onPointerOut={() => setHover(false)}>
         <mesh ref={mesh}>
           <octahedronGeometry args={[0.8, 0]} />
           <meshStandardMaterial 
@@ -50,7 +50,7 @@ const DocNode: React.FC<DocNodeProps> = ({ position, title, color, onClick }) =>
         >
           {title}
         </Text>
-      </motion3d.group>
+      </group>
     </Float>
   );
 };
